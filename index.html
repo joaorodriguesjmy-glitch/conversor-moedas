@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Conversor de Moedas</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Biblioteca para criar gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<main class="container">
+
+    <section class="converter">
+
+        <h1>💱 Conversor de Moedas</h1>
+        <p class="subtitle">
+            Converta moedas utilizando taxas de câmbio.
+        </p>
+
+        <label for="amount">Valor para converter</label>
+        <input type="number" id="amount" value="100" min="0" step="any">
+
+        <div class="currency-area">
+
+            <div>
+                <label for="fromCurrency">De:</label>
+                <select id="fromCurrency">
+                    <option value="BRL">BRL - Real</option>
+                    <option value="USD">USD - Dólar</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - Libra</option>
+                    <option value="JPY">JPY - Iene</option>
+                    <option value="CAD">CAD - Dólar canadense</option>
+                    <option value="ARS">ARS - Peso argentino</option>
+                </select>
+            </div>
+
+            <button id="swapButton" class="swap">⇄</button>
+
+            <div>
+                <label for="toCurrency">Para:</label>
+                <select id="toCurrency">
+                    <option value="USD">USD - Dólar</option>
+                    <option value="BRL">BRL - Real</option>
+                    <option value="EUR">EUR - Euro</option>
+                    <option value="GBP">GBP - Libra</option>
+                    <option value="JPY">JPY - Iene</option>
+                    <option value="CAD">CAD - Dólar canadense</option>
+                    <option value="ARS">ARS - Peso argentino</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button id="convertButton" class="convert">
+            Converter agora
+        </button>
+
+        <div id="result" class="result">
+            O resultado aparecerá aqui.
+        </div>
+
+        <p id="rateDate" class="date"></p>
+        <p id="status" class="status"></p>
+
+    </section>
+
+    <!-- GRÁFICO DO DÓLAR -->
+    <section class="dashboard-section">
+
+        <h2>📈 Variação do Dólar</h2>
+
+        <p class="section-description">
+            Histórico do dólar em relação ao real nos últimos 30 dias.
+        </p>
+
+        <div class="chart-container">
+            <canvas id="dollarChart"></canvas>
+        </div>
+
+        <p id="chartStatus" class="status"></p>
+
+    </section>
+
+    <!-- HISTÓRICO DE CONVERSÕES -->
+    <section class="dashboard-section">
+
+        <div class="history-header">
+            <div>
+                <h2>🕒 Histórico de conversões</h2>
+
+                <p class="section-description">
+                    Suas últimas 10 conversões realizadas.
+                </p>
+            </div>
+
+            <button id="clearHistory" class="clear-button">
+                Limpar histórico
+            </button>
+        </div>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Valor original</th>
+                        <th>Resultado</th>
+                    </tr>
+                </thead>
+
+                <tbody id="historyList">
+                    <tr>
+                        <td colspan="3">
+                            Nenhuma conversão realizada.
+                        </td>
+                    </tr>
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+    <footer>
+        Taxas de referência fornecidas pela
+        <a href="https://frankfurter.dev/"
+           target="_blank">
+            Frankfurter API
+        </a>.
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>
